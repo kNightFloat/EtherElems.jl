@@ -1,0 +1,14 @@
+name = "EtherElems"
+uuid = "8bfbd59c-b63a-4927-9589-418fcc3c48d0"
+authors = ["ChenyuBao <chenyu.bao@outlook.com>"]
+version = "0.1.0"
+
+[deps]
+EtherDevices = "ff51bbf4-4a42-4211-971e-208ae71b149b"
+EtherHeaders = "3e86acbe-5540-45e9-bcfe-e06192d9613f"
+KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+
+[compat]
+EtherDevices = "0.1.0"
+EtherHeaders = ">=0.1.0"
+KernelAbstractions = ">=0.9.39"
