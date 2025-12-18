@@ -70,6 +70,14 @@ end
     return index(getfield(earr, :header_))
 end
 
+@inline function EtherHeaders.capacity(earr::AbstractEtherElemsArray, key::Symbol)
+    return getfield(EtherHeaders.capacity(earr), key)
+end
+
+@inline function EtherHeaders.index(earr::AbstractEtherElemsArray, key::Symbol)
+    return getfield(EtherHeaders.index(earr), key)
+end
+
 # * ===== EtherDevices.function ===== * #
 #= NOTE:
     - int: only for int data type
