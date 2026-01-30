@@ -5,12 +5,12 @@ version = "0.1.1"
 
 [deps]
 EtherDevices = "ff51bbf4-4a42-4211-971e-208ae71b149b"
-EtherHeaders = "3e86acbe-5540-45e9-bcfe-e06192d9613f"
 KernelAbstractions = "63c18a36-062a-441e-b654-da1e3ab1ce7c"
+Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [compat]
-EtherDevices = ">=0.1.1"
-EtherHeaders = ">=0.1.6"
+EtherDevices = ">=0.1.2"
 KernelAbstractions = ">=0.9.39"
+Random = ">=1.11.0"
 Test = ">=1.11.0"
