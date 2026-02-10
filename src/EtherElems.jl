@@ -9,10 +9,10 @@
 
 module EtherElems
 
-export kernel
 export ndevice, datai, dataf
 export nhost2device!, ndevice2host!
 export E2Elems, E2ElemsCPU
+export @elems
 
 using KernelAbstractions
 using EtherDevices
@@ -25,10 +25,6 @@ abstract type AbstractEtherElems{
     Tia<:AbstractArray{Ti,2},
     Tfa<:AbstractArray{<:AbstractFloat,2},
 } end
-
-@inline function kernel(e::AbstractEtherElems)
-    return (ndevice(e), datai(e), dataf(e))
-end
 
 @inline function Base.length(e::AbstractEtherElems)
     return @inbounds Int(getfield(e, :n_host_)[1])
@@ -150,10 +146,8 @@ end
 end
 
 @inline function Base.copyto!(dest::E2Elems, src::E2Elems)
-    @assert size(datai(dest)) == size(datai(src)) "size of integer data arrays must match."
-    @assert size(dataf(dest)) == size(dataf(src)) "size of float data arrays must match."
+    @inbounds dest.n_host_[1] = src.n_host_[1]
     Base.copyto!(dest.n_device_, src.n_device_)
-    Base.copyto!(dest.n_host_, src.n_host_)
     Base.copyto!(dest.data_i_, src.data_i_)
     Base.copyto!(dest.data_f_, src.data_f_)
     return nothing
@@ -163,6 +157,21 @@ end
     str::String = "E2Elems{$(EtherDevices.typei(e)),$(EtherDevices.typef(e)),$(typeof(EtherDevices.backend(e)))}("
     str *= "n=$(length(e)), nmax=$(size(datai(e), 1)), ($(size(datai(e), 2)), $(size(dataf(e), 2))))"
     print(io, str)
+end
+
+# * ========== macros ========== * #
+
+macro elems(i = "")
+    a = Symbol("nElems", i)
+    b = Symbol("iElems", i)
+    c = Symbol("fElems", i)
+    return esc(:(($(a), $(b), $(c))...))
+end
+
+# * ========= EtherDevices.Data ========== * #
+
+@inline function EtherDevices.Data(e::AbstractEtherElems)
+    return (ndevice(e), datai(e), dataf(e))
 end
 
 end # module EtherElems

@@ -1,7 +1,7 @@
 name = "EtherElems"
 uuid = "8bfbd59c-b63a-4927-9589-418fcc3c48d0"
 authors = ["ChenyuBao <chenyu.bao@outlook.com>"]
-version = "0.1.1"
+version = "0.1.2"
 
 [deps]
 EtherDevices = "ff51bbf4-4a42-4211-971e-208ae71b149b"
@@ -10,7 +10,7 @@ Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Test = "8dfed614-e22c-5e08-85e1-65c5234f0b40"
 
 [compat]
-EtherDevices = ">=0.1.2"
+EtherDevices = ">=0.1.4"
 KernelAbstractions = ">=0.9.39"
 Random = ">=1.11.0"
 Test = ">=1.11.0"
